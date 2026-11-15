@@ -25,7 +25,8 @@
     "SamsungTag": 15,
     "GoogleTag": 16,
     "EarlyWarning": 17,
-    "Eapol": 18
+    "Eapol": 18,
+    "RemoteId": 19
   },
   "Confidence": {
     "Low": 0,

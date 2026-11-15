@@ -303,3 +303,10 @@ measurement shows until the contract says otherwise.
 RTT is measured by the interface: the time from writing PING to receiving
 the matching ACK, on the interface's own millisecond timer. The Node
 records only the count of PINGs answered.
+
+
+### Source observation timing and Remote ID extension
+
+Capability bit 11 (`0x0800`) advertises support for detector `RemoteId=19` in ReconTarget and the SetSensors mask. Sensor-library DetectorId is 18; the explicit core mapping owns that distinction. Basic ID means a structured, unverified broadcast claim. It does not authenticate an aircraft or its intent. Detail `RID1:` plus 54 hexadecimal digits preserves the complete 27-byte UUID-0xFFFA service-data value (UUID omitted), including application code and counter. Unknown or malformed payloads must not become Remote ID observations.
+
+Capability bit 12 (`0x1000`) advertises optional GET_TEXT field 2, ObservationTime. Its text is `uptime-ms:<first>:<last>` with unsigned 32-bit decimal source uptime milliseconds for the event's first and latest recorded sightings. Updates preserve first. No wall-clock or cross-device synchronization is implied. Clients must isolate source/session and handle wrap within a bounded interval. A client without this extension continues using existing fields 0 and 1; it must not silently replace missing source timing with receipt timing. Frames and existing enum values are unchanged. Detail storage grows to 96 bytes internally; ordinary TEXT fragmentation carries it.
